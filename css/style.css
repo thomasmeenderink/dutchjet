@@ -1730,3 +1730,11 @@ html[lang="nl"] .dt-gallery::before{ content:'⤢  Vergroot'; }
 /* keep "back to top" in the bottom footer row clear of the button */
 .footer-bottom{ padding-right: 72px; }
 @media print{ .wa-float{ display:none; } }
+
+/* SEO text under the empty legs list */
+.seo-text .prose h3{ font-size: 1.1rem; color: var(--navy); margin-top: 32px; }
+.seo-text .prose a, .seo-more a{ color: var(--accent); font-weight: 600; text-decoration: none; }
+.seo-text .prose a:hover, .seo-more a:hover{ text-decoration: underline; }
+.seo-text .faq{ margin-top: 20px; }
+.seo-text .answer a{ color: var(--accent); }
+.seo-more{ margin-top: 22px; }
