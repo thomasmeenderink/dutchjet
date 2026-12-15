@@ -13,7 +13,7 @@ const STRINGS = {
     close: 'Close', send: 'Sending…', retry: 'Try again', anywhere: 'Anywhere', allRoutes: 'All routes',
     sendFailed: 'Sending failed. Please try again or email us at {email}.', sendFailedTitle: 'Not sent yet',
     noEindhoven: 'Please note: private flights to and from Eindhoven Airport are no longer allowed. We are happy to suggest an airport nearby, such as Rotterdam, Maastricht or Antwerp.',
-    passenger: 'passenger', passengers: 'passengers', paxCount: '{n} {word}', upTo: 'Up to {n}',
+    passenger: 'passenger', passengers: 'passengers', paxCount: '{n} {word}', upTo: 'Up to {n}', phPax: 'E.g. 4',
     upToPax: 'up to {n} passengers', choose: 'Choose', pax12: '12+',
     // sign-up
     signedUp: 'Signed up ✓',
@@ -88,7 +88,7 @@ const STRINGS = {
     close: 'Sluiten', send: 'Versturen…', retry: 'Opnieuw proberen', anywhere: 'Overal', allRoutes: 'Alle routes',
     sendFailed: 'Versturen is niet gelukt. Probeer het opnieuw of mail ons via {email}.', sendFailedTitle: 'Nog niet verstuurd',
     noEindhoven: 'Let op: van en naar Eindhoven Airport zijn geen privévluchten meer toegestaan. We stellen je graag een vliegveld in de buurt voor, zoals Rotterdam, Maastricht of Antwerpen.',
-    passenger: 'passagier', passengers: 'passagiers', paxCount: '{n} {word}', upTo: 'Tot {n}',
+    passenger: 'passagier', passengers: 'passagiers', paxCount: '{n} {word}', upTo: 'Tot {n}', phPax: 'Bijv. 4',
     upToPax: 'tot {n} passagiers', choose: 'Kies', pax12: '12+',
     signedUp: 'Aangemeld ✓',
     moreInfo: 'MEER INFORMATIE ›', photo: 'foto', prevPhoto: 'Vorige foto', nextPhoto: 'Volgende foto',
@@ -156,7 +156,7 @@ function t(key, vars){
   return s;
 }
 // "1 passenger", "4 passengers"
-function paxText(n){ n = +n || 1; return t('paxCount', { n: n === 12 ? '12+' : n, word: t(n === 1 ? 'passenger' : 'passengers') }); }
+function paxText(n){ n = +n || 1; return t('paxCount', { n, word: t(n === 1 ? 'passenger' : 'passengers') }); }
 // "€6,500" in English, "€6.500" in Dutch
 function euro(n){ return '€' + Math.round(n).toLocaleString(LOCALE); }
 
