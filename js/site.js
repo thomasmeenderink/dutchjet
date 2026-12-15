@@ -484,7 +484,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
           <label>${t('fFrom')}<input name="from" required list="cityFromList" placeholder="${t('phFrom')}" value="${esc(q.from || '')}"></label>
           <label>${t('fTo')}<input name="to" required list="cityToList" placeholder="${t('phTo')}" value="${esc(q.to || '')}"></label>
           <label>${t('fDeparture')}<input name="date" type="date" required min="${today}" value="${esc(q.date || '')}" data-time="time"><input type="hidden" name="time" value="${esc(q.time || '')}"></label>
-          <label>${t('fPax')}<select name="pax" required><option value="">${t('choose')}</option>${paxOptions(q.pax || '')}</select></label>
+          <label>${t('fPax')}<input name="pax" type="number" inputmode="numeric" min="1" max="999" required placeholder="${t('phPax')}" value="${esc(q.pax || '')}"></label>
           <label class="req-check full"><input type="checkbox" name="return" ${q.returnDate ? 'checked' : ''}> ${t('wantReturn')}</label>
           <label class="full req-return" ${q.returnDate ? '' : 'hidden'}>${t('fReturn')}<input name="returnDate" type="date" min="${today}" value="${esc(q.returnDate || '')}" ${q.returnDate ? 'required' : ''} data-time="returnTime"><input type="hidden" name="returnTime" value="${esc(q.returnTime || '')}"></label>
         </div>
