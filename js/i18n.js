@@ -75,6 +75,8 @@ const STRINGS = {
     vInvalid: 'Please check this field.',
     // split the cost, return trips, route map
     splitSummary: 'Split the cost', splitFrom: 'from {price} pp',
+    togetherTitle: 'Flying together?', togetherSub: 'With {n} you each pay {price}. Send the flight to your travel companions.', togetherBtn: 'Send via WhatsApp',
+    togetherMsg: 'Fancy coming along? ✈️\nPrivate jet {route}\n{when} · {plane}\nWith {n} we each pay {pp} (whole jet {price})\n{url}',
     splitTitle: 'SPLIT THE COST', splitWith: 'With {n}', splitNote: 'The price of {price} is for the whole aircraft',
     comboOut: 'OUT', comboBack: 'BACK', comboReserve: 'RESERVE BOTH ›', comboBadge: 'RETURN TRIP', comboYourTrip: 'YOUR RETURN TRIP',
     comboLead: '2 empty legs · {price} in total · up to {n} passengers', comboSubmit: 'Reserve both flights · {price}',
@@ -138,6 +140,8 @@ const STRINGS = {
     vEmail: 'Vul een geldig e-mailadres in, bijv. naam@voorbeeld.nl.', vDateMin: 'Kies een datum vanaf {date}.',
     vInvalid: 'Controleer dit veld.',
     splitSummary: 'Deel de kosten', splitFrom: 'vanaf {price} p.p.',
+    togetherTitle: 'Vlieg je samen?', togetherSub: 'Met {n} betaal je {price} p.p. Stuur de vlucht naar je reisgenoten.', togetherBtn: 'Stuur via WhatsApp',
+    togetherMsg: 'Zin om mee te gaan? ✈️\nPrivéjet {route}\n{when} · {plane}\nMet {n} betalen we {pp} p.p. (hele jet {price})\n{url}',
     splitTitle: 'DEEL DE KOSTEN', splitWith: 'Met {n}', splitNote: 'De prijs van {price} geldt voor het hele toestel',
     comboOut: 'HEEN', comboBack: 'TERUG', comboReserve: 'RESERVEER BEIDE ›', comboBadge: 'RETOUR', comboYourTrip: 'JE RETOUR',
     comboLead: '2 empty legs · {price} totaal · tot {n} passagiers', comboSubmit: 'Reserveer beide vluchten · {price}',

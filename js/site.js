@@ -957,6 +957,11 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
             </div>
           </div>
           </details>
+          <div class="together">
+            <span class="tg-icon" aria-hidden="true">${WHATSAPP_ICON}</span>
+            <div class="tg-text"><strong>${t('togetherTitle')}</strong><small class="tg-sub"></small></div>
+            <a class="tg-btn" href="#" target="_blank" rel="noopener">${WHATSAPP_ICON}<span>${t('togetherBtn')}</span></a>
+          </div>
         </div>` : ''}
 
         <div class="dt-section">
@@ -1010,6 +1015,12 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
         modal.querySelector('.split-pp').textContent = t('perPersonShort', { price: euro(l.priceNum / n) });
         modal.querySelectorAll('.split-people span').forEach(s => s.classList.toggle('on', +s.dataset.n <= n));
         range.style.setProperty('--fill', ((n - 1) / Math.max(1, l.seats - 1) * 100) + '%');
+        // "flying together?": the WhatsApp message carries the price per person for this group size
+        const tg = modal.querySelector('.together'), pp = euro(l.priceNum / n);
+        tg.querySelector('.tg-sub').textContent = t('togetherSub', { n: paxText(n), price: pp });
+        tg.querySelector('.tg-btn').href = 'https://wa.me/?text=' + encodeURIComponent(t('togetherMsg', {
+          route: l.from + ' → ' + l.to, when: l.when, plane: l.plane, n: paxText(n), pp, price: l.price, url: dealLink(l)
+        }));
       };
       range.addEventListener('input', update);
       modal.querySelectorAll('.split-people span').forEach(s => s.addEventListener('click', () => { range.value = s.dataset.n; update(); }));
