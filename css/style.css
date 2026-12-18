@@ -337,7 +337,7 @@ section > *{ max-width: 1180px; margin-left: auto; margin-right: auto; }
   font-family:'Inter', sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.15; color: var(--accent);
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
 }
-.deal-plane .whole{ color: var(--text-dim); font-size: 0.7rem; text-align:right; }
+.deal-plane .whole, .combo-foot .whole{ color: var(--text-dim); font-size: 0.75rem; text-align:right; white-space: nowrap; }
 .deal-plane .pp{ color: var(--accent); font-size: 0.75rem; font-weight: 600; text-align:right; margin-top: 2px; }
 .deal-actions{ display:flex; gap: 10px; }
 .deal-actions a, .deal-actions button, .deal-actions .reserve{
@@ -965,6 +965,7 @@ section:not(.section-grey) + section:has(> .cta-band){ padding-top: 0; }
 }
 .dt-bar strong{ display:block; font-size: 1.6rem; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .dt-bar small{ color: var(--text-dim); font-size: 0.82rem; }
+.dt-bar .dt-whole{ display:block; color: var(--navy); font-weight: 600; margin: 2px 0; }
 .dt-bar > div{ min-width: 0; flex: 1; }
 .dt-bar small i{ font-style: normal; }
 .req-modal .dt-bar .dt-book{ flex: none; white-space: nowrap; }
