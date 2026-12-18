@@ -20,8 +20,10 @@ function postForm(url, data, waitMs){
     .finally(() => clearTimeout(timer));
 }
 function sendRequest(subject, fields){
+  // spam trap filled in: a bot. Pretend it worked, send nothing.
+  if (honeyValue) return Promise.resolve({ success: true });
   const viaFormSubmit = () => postForm('https://formsubmit.co/ajax/' + CONTACT_EMAIL,
-    Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields), FORMSUBMIT_WAIT_MS);
+    Object.assign({ _subject: subject, _template: 'table', _captcha: 'false', _honey: "" }, fields), FORMSUBMIT_WAIT_MS);
   if (!WEB3FORMS_KEY) return viaFormSubmit();
   // same fields; Web3Forms calls the reply address "replyto" and the subject "subject"
   const backup = Object.assign({ access_key: WEB3FORMS_KEY, subject, from_name: 'Dutch Jet website' }, fields);
@@ -69,6 +71,28 @@ function markRequired(root){
 markRequired(document);
 new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) markRequired(n.parentNode || n); })))
   .observe(document.body, { childList: true, subtree: true });
+
+// Spam trap: every form gets a field that people never see (off screen, skipped by Tab and
+// screen readers) but spam bots fill in. A message with that field filled is not sent; the bot
+// still gets the normal "thank you". FormSubmit also throws away anything with "_honey" filled.
+let honeyValue = '';
+function addHoney(root){
+  (root.matches && root.matches('form') ? [root] : [...root.querySelectorAll('form')]).forEach(form => {
+    if (form.querySelector('input[name="_honey"]')) return;
+    const trap = document.createElement('input');
+    Object.assign(trap, { type: 'text', name: '_honey', tabIndex: -1, autocomplete: 'off' });
+    trap.setAttribute('aria-hidden', 'true');
+    trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+    form.prepend(trap);
+  });
+}
+addHoney(document);
+new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) addHoney(n); })))
+  .observe(document.body, { childList: true, subtree: true });
+document.addEventListener('submit', e => {
+  const trap = e.target.querySelector && e.target.querySelector('input[name="_honey"]');
+  honeyValue = trap ? trap.value : '';
+}, true);
 
 
 // Homepage and charter page on phones and tablets: the header photo ends where the request form starts (see .hero-bg in style.css)
@@ -760,9 +784,12 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
     if (!leaflet) leaflet = new Promise((resolve, reject) => {
       const css = document.createElement('link');
       css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      // integrity: the browser only uses the file if it is exactly Leaflet 1.9.4 as published
+      css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = '';
       document.head.appendChild(css);
       const js = document.createElement('script');
       js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = '';
       js.onload = resolve; js.onerror = () => { leaflet = null; reject(); };
       document.head.appendChild(js);
     });
