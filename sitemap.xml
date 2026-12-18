@@ -1,44 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The pages Google should index, each with its other language. Add a page here when one is added to the site. -->
+<!-- The pages Google should index, each with its other language. Add a page here when one is added to the site.
+     Not the share pages in deal/: they only pass a shared link on to the flight (noindex). When the flights change,
+     .github/workflows/share-pages.yml sets lastmod of the home and empty legs pages to that day. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.dutchjet.nl/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/empty-legs</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/empty-legs"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/empty-legs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/empty-legs"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/en/empty-legs</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/empty-legs"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/empty-legs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/empty-legs"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/privejet-charter</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/privejet-charter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/private-jet-charter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/privejet-charter"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/en/private-jet-charter</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/privejet-charter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/private-jet-charter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/privejet-charter"/>
@@ -59,42 +61,42 @@
   </url>
   <url>
     <loc>https://www.dutchjet.nl/over-ons</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/over-ons"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/over-ons"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/en/about</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/over-ons"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/over-ons"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/faq</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/faq"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/faq"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/en/faq</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/faq"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/faq"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/contact</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/contact"/>
   </url>
   <url>
     <loc>https://www.dutchjet.nl/en/contact</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/contact"/>

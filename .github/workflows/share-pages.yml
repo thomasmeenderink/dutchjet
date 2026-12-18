@@ -48,6 +48,9 @@ jobs:
             echo "Geen nieuwe of gewijzigde vluchten."
             exit 0
           fi
+          # the flights changed: tell Google (sitemap lastmod) that the pages showing them are new
+          TODAY=$(date +%F) perl -0pi -e 's#(<loc>https://www\.dutchjet\.nl/(?:en/)?(?:empty-legs)?</loc>\s*<lastmod>)[^<]*#${1}$ENV{TODAY}#g' sitemap.xml
+          git add sitemap.xml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Deel-pagina's empty legs bijgewerkt"
