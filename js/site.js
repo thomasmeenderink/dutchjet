@@ -8,6 +8,51 @@ const CONTACT_EMAIL = 'info@dutchjet.nl';
 const WEB3FORMS_KEY = '7196c82f-3d46-4bb0-ab84-08597abbea25';
 const FORMSUBMIT_WAIT_MS = 12000;
 
+// Visitor counts: GoatCounter (goatcounter.com). No cookies and no personal data, so no cookie banner.
+// The dashboard is at https://<code>.goatcounter.com. Empty code: nothing is counted.
+// It does not count on localhost, so testing here never shows up in the numbers.
+const GOATCOUNTER_CODE = 'dutchjet';
+if (GOATCOUNTER_CODE) {
+  const gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.v5.js';
+  // the browser only runs it if it is exactly this published version
+  gc.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+  gc.crossOrigin = 'anonymous';
+  gc.dataset.goatcounter = 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count';
+  document.head.appendChild(gc);
+}
+// An action worth counting (a flight opened, a WhatsApp click, a form sent). Shows up in GoatCounter
+// under "Events" with this name, e.g. "vlucht-bekeken/ebaw-leib-1229".
+function track(name, title){
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true }); }
+  catch (e) { /* counting must never break the site */ }
+}
+// clicks on contact links, wherever they are on the page
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  const where = a.closest('.wa-float') || a.classList.contains('wa-float') ? 'zwevende-knop'
+    : a.closest('.together') ? 'vlieg-je-samen' : a.closest('.dt-share-menu') ? 'deel-menu'
+    : a.closest('footer') ? 'footer' : a.closest('.seo-text') ? 'empty-legs-vragen' : 'pagina';
+  if (/^https:\/\/wa\.me\//.test(href)) track('whatsapp-klik/' + where, 'WhatsApp-klik (' + where + ')');
+  else if (/whatsapp\.com\/channel/.test(href)) track('whatsapp-kanaal-klik/' + where, 'WhatsApp-kanaal (' + where + ')');
+  else if (/^tel:/.test(href)) track('bel-klik/' + where, 'Telefoon-klik (' + where + ')');
+  else if (/^mailto:/.test(href)) track('mail-klik/' + where, 'E-mail-klik (' + where + ')');
+  else if (/instagram\.com/.test(href)) track('instagram-klik/' + where, 'Instagram-klik (' + where + ')');
+}, true);
+// a form someone starts filling in (once per form per page view)
+document.addEventListener('input', e => {
+  const form = e.target.form;
+  if (!form || form.dataset.tracked || e.target.name === '_honey') return;
+  const kind = form.id === 'contactForm' ? 'contact' : form.id === 'groupForm' ? 'groepscharter'
+    : form.classList.contains('req-body') ? 'aanvraag-popup' : form.id === 'signupForm' ? 'deal-alert' : '';
+  if (!kind) return;
+  form.dataset.tracked = '1';
+  track('formulier-gestart/' + kind, 'Formulier gestart: ' + kind);
+}, true);
+
 // Sent as plain form data, not JSON: that way the browser does not first ask for permission
 // (a separate round trip that can take FormSubmit half a minute). keepalive lets the message go
 // out even when the visitor closes the page right after the confirmation appears.
@@ -22,6 +67,15 @@ function postForm(url, data, waitMs){
 function sendRequest(subject, fields){
   // spam trap filled in: a bot. Pretend it worked, send nothing.
   if (honeyValue) return Promise.resolve({ success: true });
+  // counted only once it really went out; the title is the kind of form, never names or e-mail addresses
+  return deliverRequest(subject, fields).then(d => { const kind = requestKind(subject); track('aanvraag-verstuurd/' + kind, 'Aanvraag verstuurd: ' + kind); return d; });
+}
+const requestKind = subject =>
+  /^Nieuwe vluchtaanvraag/.test(subject) ? 'vluchtaanvraag' : /^Empty leg reserveren/.test(subject) ? 'empty-leg'
+  : /^Retour empty legs/.test(subject) ? 'retour-empty-legs' : /^Contactformulier/.test(subject) ? 'contact'
+  : /^Groepscharter/.test(subject) ? 'groepscharter' : /deal-alert/.test(subject) ? 'deal-alert' : 'overig';
+
+function deliverRequest(subject, fields){
   const viaFormSubmit = () => postForm('https://formsubmit.co/ajax/' + CONTACT_EMAIL,
     Object.assign({ _subject: subject, _template: 'table', _captcha: 'false', _honey: "" }, fields), FORMSUBMIT_WAIT_MS);
   if (!WEB3FORMS_KEY) return viaFormSubmit();
@@ -495,6 +549,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
   const seatsOf = l => (l && l.seats > 0 ? l.seats : 19);
 
   function openRequest(q){
+    track('formulier-geopend/vluchtaanvraag', 'Formulier geopend: vluchtaanvraag');
     q = q || {};
     modal.innerHTML = `
       <div class="req-head">
@@ -988,7 +1043,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
       </div>`;
 
     modal.querySelector('.dt-close').addEventListener('click', () => modal.close());
-    modal.querySelector('.dt-book').addEventListener('click', () => openLegs({ pax: '1' }, [l]));
+    modal.querySelector('.dt-book').addEventListener('click', () => { track('reserveer-klik/' + l.slug, 'Reserveer-klik: ' + l.from + ' → ' + l.to); openLegs({ pax: '1' }, [l]); });
     let i = 0;
     const gallery = modal.querySelector('.dt-gallery'), count = modal.querySelector('.dt-count');
     const photo = gallery.querySelector('.dt-photo');
@@ -1005,7 +1060,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
     }
     // clicking the photo opens it large, starting at the photo that is showing
     photo.addEventListener('click', () => openLightbox(images, i, l.plane));
-    modal.querySelector('.dt-share').addEventListener('click', e => shareDeal(l, e.currentTarget));
+    modal.querySelector('.dt-share').addEventListener('click', e => { track('deel-klik/' + l.slug, 'Deel-klik: ' + l.from + ' → ' + l.to); shareDeal(l, e.currentTarget); });
     // split the cost: move the slider to see what each passenger pays
     const range = modal.querySelector('.split-range');
     if (range) {
@@ -1029,6 +1084,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
     show(true);
     // the address bar now points at this flight, so it can be copied or bookmarked as well
     history.replaceState(null, '', '#deal=' + l.slug);
+    track('vlucht-bekeken/' + l.slug, 'Vlucht bekeken: ' + l.from + ' → ' + l.to);
     modal.querySelector('.dt-book').focus({ preventScroll: true });
 
     const mapEl = modal.querySelector('#dtMap');
