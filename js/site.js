@@ -744,7 +744,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
           </div>
           <div class="combo-foot">
             <div><div class="cap">${esc(a.plane)} · ${esc(t('upToPax', { n: seats }))}</div><div class="pp">${esc(t('ppCard', { price: euro(price / seats) }))}</div></div>
-            <div class="price-block">${old > price ? `<div class="price-old">${euro(old)}</div>` : ''}<div class="price">${euro(price)}</div><div class="whole">${esc(t('wholePlane'))}</div></div>
+            <div class="price-block">${old > price ? `<div class="price-old">${euro(old)}</div>` : ''}<div class="price">${euro(price)}</div></div>
           </div>
           <span class="reserve" aria-hidden="true">${t('comboReserve')}</span>
         </div>

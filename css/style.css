@@ -337,7 +337,7 @@ section > *{ max-width: 1180px; margin-left: auto; margin-right: auto; }
   font-family:'Inter', sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.15; color: var(--accent);
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
 }
-.deal-plane .whole, .combo-foot .whole{ color: var(--text-dim); font-size: 0.75rem; text-align:right; white-space: nowrap; }
+.deal-plane .whole{ color: var(--text-dim); font-size: 0.7rem; text-align:right; }
 .deal-plane .pp{ color: var(--accent); font-size: 0.75rem; font-weight: 600; text-align:right; margin-top: 2px; }
 .deal-actions{ display:flex; gap: 10px; }
 .deal-actions a, .deal-actions button, .deal-actions .reserve{
