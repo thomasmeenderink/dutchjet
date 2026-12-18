@@ -949,7 +949,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
             </summary>
           <div class="split-box">
             <div class="split-people" aria-hidden="true">${Array.from({ length: l.seats }, (_, i) => `<span data-n="${i + 1}"></span>`).join('')}</div>
-            <input type="range" class="split-range" min="1" max="${l.seats}" value="${Math.min(4, l.seats)}" aria-label="${t('fPax')}">
+            <input type="range" class="split-range" min="1" max="${l.seats}" value="${l.seats}" aria-label="${t('fPax')}">
             <div class="split-out">
               <span class="split-count"></span>
               <strong class="split-pp"></strong>
