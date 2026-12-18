@@ -680,7 +680,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
     const pct = Math.round((1 - price / old) * 100);
     return `
       <div class="combo-card" data-combo="${i}" role="button" tabindex="0" aria-label="${esc(a.from + ' ⇄ ' + a.to + ', ' + euro(price))}">
-        <div class="combo-img"><img src="${esc(a.img)}" alt="${esc(a.plane)}" loading="lazy" draggable="false">${pct > 0 ? `<span class="dt-discount">−${pct}%</span>` : ''}</div>
+        <div class="combo-img"><img src="${esc(smallSrc(a.img))}" data-full="${esc(a.img)}" alt="${esc(a.plane)}" loading="lazy" draggable="false">${pct > 0 ? `<span class="dt-discount">−${pct}%</span>` : ''}</div>
         <div class="combo-body">
           <div class="combo-route">${esc(a.from)} <span aria-hidden="true">⇄</span> ${esc(a.to)}</div>
           <div class="combo-legs">

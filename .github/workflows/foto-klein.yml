@@ -1,0 +1,52 @@
+# Small copies of the photos for the flight cards (faster pages, especially on mobile).
+# Runs by itself when a photo in images/ is added or changed. Start it by hand:
+# GitHub > Actions > "Kleine foto's" > Run workflow.
+name: Kleine foto's
+
+on:
+  push:
+    paths:
+      - 'images/*'
+      - '.github/foto-klein/**'
+      - '.github/workflows/foto-klein.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foto-klein-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  klein:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Kleine versies maken
+        run: |
+          # sharp outside the site folder; run.mjs finds it through this link
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/klein" sharp@0.33
+          ln -s "$RUNNER_TEMP/klein/node_modules" .github/foto-klein/node_modules
+          node .github/foto-klein/run.mjs .
+          rm .github/foto-klein/node_modules
+
+      - name: Opslaan en live zetten
+        run: |
+          git add images/klein
+          if git diff --cached --quiet; then
+            echo "Geen nieuwe of gewijzigde foto's."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Kleine versies van foto's bijgewerkt"
+          # another workflow (share pages) may have pushed in the meantime
+          git pull --rebase -q origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"

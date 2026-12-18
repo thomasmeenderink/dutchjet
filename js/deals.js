@@ -91,6 +91,16 @@ function departsAt(d){
 const bookableUntil = d => new Date(departsAt(d).getTime() - BOOKING_CLOSES_HOURS * 3600 * 1000);
 // a photo is a file in images/ (as in the lists below) or a full https:// link (allowed in the sheet)
 const photoSrc = src => /^https?:\/\//i.test(src) ? src : ROOT + src;
+// Cards show a small copy of each photo (images/klein/, made by GitHub: .github/foto-klein).
+// When that copy is not there (yet), the card switches to the full photo by itself.
+const smallSrc = src => {
+  const m = String(src).match(/^(.*?)images\/([^/?#]+\.(?:jpe?g|png|webp))$/i);
+  return m ? m[1] + 'images/klein/' + m[2] + '.webp' : src;
+};
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName === 'IMG' && img.dataset.full && img.getAttribute('src') !== img.dataset.full) img.src = img.dataset.full;
+}, true);
 const buildLegs = list => list.filter(d => bookableUntil(d) > new Date()).map((d, i) => {
   const A = AIRPORTS[d.from] || {}, B = AIRPORTS[d.to] || {};
   const date = dealDate(d);
@@ -222,7 +232,7 @@ function dealCardHtml(d, i){
     <div class="deal-card" data-deal="${i}" role="button" tabindex="0" aria-label="${esc(label)}">
       <div class="deal-scene">
         <div class="card-photos">
-          ${photos.map((src, n) => `<img src="${esc(src)}" alt="${esc(d.plane)}${photos.length > 1 ? ', ' + t('photo') + ' ' + (n + 1) : ''}" class="${esc(d.imgClass || '')}${isPlan(src) ? ' is-plan' : ''}" loading="lazy" draggable="false">`).join('')}
+          ${photos.map((src, n) => `<img src="${esc(smallSrc(src))}" data-full="${esc(src)}" alt="${esc(d.plane)}${photos.length > 1 ? ', ' + t('photo') + ' ' + (n + 1) : ''}" class="${esc(d.imgClass || '')}${isPlan(src) ? ' is-plan' : ''}" loading="lazy" draggable="false">`).join('')}
         ${d.superDeal ? SUPER_DEAL_HTML : ''}
         </div>
         ${photos.length > 1 ? `
