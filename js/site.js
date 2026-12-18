@@ -1036,6 +1036,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
         <div class="dt-bar">
           <div>
             <div class="dt-price"><strong>${esc(l.price)}</strong>${l.oldPrice ? `<s>${esc(l.oldPrice)}</s>` : ''}</div>
+            <small class="dt-whole">${esc(t('wholePlane').replace(/^./, c => c.toUpperCase()))}</small>
             <small><span>${esc(t('upToPax', { n: l.seats || '?' }).replace(/^./, c => c.toUpperCase()))}</span>${perPerson ? `<span class="dt-pp"><i> · </i>${t('perPersonShort', { price: perPerson })}</span>` : ''}</small>
           </div>
           <button type="button" class="dt-book">${t('reserve')}</button>
