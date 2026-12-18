@@ -1738,3 +1738,26 @@ html[lang="nl"] .dt-gallery::before{ content:'⤢  Vergroot'; }
 .seo-text .faq{ margin-top: 20px; }
 .seo-text .answer a{ color: var(--accent); }
 .seo-more{ margin-top: 22px; }
+
+/* "Vlieg je samen?": send the flight with the price per person to travel companions */
+.together{
+  display:grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items:center; gap: 14px 16px;
+  margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+  background: #EEFBF2; border: 1px solid #CDEFD8;
+}
+.tg-icon{ width: 40px; height: 40px; border-radius: 50%; background: #25D366; display:grid; place-items:center; flex: none; }
+.tg-icon svg{ width: 22px; height: 22px; fill: #fff; stroke: none; }
+.tg-text strong{ display:block; color: var(--navy); font-size: 0.98rem; }
+.tg-sub{ display:block; color: var(--text-dim); font-size: 0.84rem; line-height: 1.45; margin-top: 2px; }
+.tg-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap: 8px; white-space: nowrap;
+  background: #25D366; color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration:none;
+  padding: 11px 16px; border-radius: 10px; transition: background .15s ease, transform .15s ease;
+}
+.tg-btn svg{ width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.tg-btn:hover{ background: #1EBE5A; transform: translateY(-1px); }
+.tg-btn:focus-visible{ outline: 3px solid var(--navy); outline-offset: 2px; }
+@media (max-width: 600px){
+  .together{ grid-template-columns: auto minmax(0, 1fr); }
+  .tg-btn{ grid-column: 1 / -1; padding: 12px 16px; }
+}
