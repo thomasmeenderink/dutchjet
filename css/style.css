@@ -89,7 +89,7 @@ header.open .menu-toggle span:nth-child(3){ transform: translateY(-7px) rotate(-
   padding: 80px 6vw;
   background: var(--navy);
 }
-.hero > .hero-bg{ position:absolute; inset:0; width:100%; max-width:none; height:100%; margin:0; object-fit:cover; display:block; }
+.hero > .hero-bg{ position:absolute; inset:0; width:100%; max-width:none; height:100%; margin:0; object-fit:cover; object-position: 60% 50%; display:block; }
 .hero::before{
   content:''; position:absolute; inset:0; z-index:1;
   background:
@@ -187,7 +187,7 @@ header.open .menu-toggle span:nth-child(3){ transform: translateY(-7px) rotate(-
   .hero{ min-height: auto; padding: 64px 6vw 56px; }
   /* homepage and charter page: the photo only behind the text, ending where the "Waar kunnen we je naartoe brengen?" card starts
      (js/site.js measures that height into --hero-photo-h); under it plain navy */
-  .hero > .hero-bg{ height: var(--hero-photo-h, 100%); object-position: 30% 65%; }
+  .hero > .hero-bg{ height: var(--hero-photo-h, 100%); object-position: 45% 65%; }
   .hero::before{ height: var(--hero-photo-h, 100%); background: linear-gradient(180deg, rgba(30,46,61,0.55) 0%, rgba(30,46,61,0.72) 65%, rgba(30,46,61,1) 100%); }
   .page-hero:has(.trip-card) > .page-hero-bg, .page-hero:has(.gc-start) > .page-hero-bg{ height: var(--hero-photo-h, 100%); object-position: 30% 65%; }
   .page-hero:has(.trip-card)::before, .page-hero:has(.gc-start)::before{ height: var(--hero-photo-h, 100%); background: linear-gradient(180deg, rgba(30,46,61,0.55) 0%, rgba(30,46,61,0.72) 65%, rgba(30,46,61,1) 100%); }
