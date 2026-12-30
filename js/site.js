@@ -1,12 +1,10 @@
-// Every form (contact, flight requests, reservations) is delivered by FormSubmit (formsubmit.co)
-// to this address, which is also the one shown to visitors. After changing it, the first
-// submission triggers a one-time activation mail from FormSubmit to the new inbox.
+// The address shown to visitors, also when a form could not be sent.
 const CONTACT_EMAIL = 'info@dutchjet.nl';
-// Back-up: when FormSubmit is down or does not answer in time, the same message goes to
-// Web3Forms (web3forms.com), which mails it to the inbox the access key below was made for.
-// The key is meant to be in the page (it can only send mail to that one inbox). Empty: no back-up.
+// Every form (contact, flight requests, reservations) is delivered by Web3Forms (web3forms.com),
+// which mails it to the inbox the access key below was made for: another inbox means another key.
+// The key is meant to be in the page (it can only send mail to that one inbox).
 const WEB3FORMS_KEY = '7196c82f-3d46-4bb0-ab84-08597abbea25';
-const FORMSUBMIT_WAIT_MS = 12000;
+const FORM_WAIT_MS = 30000;
 
 // Visitor counts: GoatCounter (goatcounter.com). No cookies and no personal data, so no cookie banner.
 // The dashboard is at https://<code>.goatcounter.com. Empty code: nothing is counted.
@@ -54,7 +52,7 @@ document.addEventListener('input', e => {
 }, true);
 
 // Sent as plain form data, not JSON: that way the browser does not first ask for permission
-// (a separate round trip that can take FormSubmit half a minute). keepalive lets the message go
+// (a separate round trip). keepalive lets the message go
 // out even when the visitor closes the page right after the confirmation appears.
 function postForm(url, data, waitMs){
   const ctrl = waitMs && typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -76,16 +74,8 @@ const requestKind = subject =>
   : /^Groepscharter/.test(subject) ? 'groepscharter' : /deal-alert/.test(subject) ? 'deal-alert' : 'overig';
 
 function deliverRequest(subject, fields){
-  const viaFormSubmit = () => postForm('https://formsubmit.co/ajax/' + CONTACT_EMAIL,
-    Object.assign({ _subject: subject, _template: 'table', _captcha: 'false', _honey: "" }, fields), FORMSUBMIT_WAIT_MS);
-  if (!WEB3FORMS_KEY) return viaFormSubmit();
-  // same fields; Web3Forms calls the reply address "replyto" and the subject "subject"
-  const backup = Object.assign({ access_key: WEB3FORMS_KEY, subject, from_name: 'Dutch Jet website' }, fields);
-  if (backup._replyto) { backup.replyto = backup._replyto; delete backup._replyto; }
-  return viaFormSubmit().catch(err => {
-    if (window.console) console.warn('Dutch Jet: FormSubmit failed, sending through Web3Forms.', err);
-    return postForm('https://api.web3forms.com/submit', backup);
-  });
+  return postForm('https://api.web3forms.com/submit',
+    Object.assign({ access_key: WEB3FORMS_KEY, subject, from_name: 'Dutch Jet website' }, fields), FORM_WAIT_MS);
 }
 
 // Private jets may no longer fly to or from Eindhoven Airport. As soon as a route field mentions it,
@@ -128,7 +118,7 @@ new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n
 
 // Spam trap: every form gets a field that people never see (off screen, skipped by Tab and
 // screen readers) but spam bots fill in. A message with that field filled is not sent; the bot
-// still gets the normal "thank you". FormSubmit also throws away anything with "_honey" filled.
+// still gets the normal "thank you".
 let honeyValue = '';
 function addHoney(root){
   (root.matches && root.matches('form') ? [root] : [...root.querySelectorAll('form')]).forEach(form => {
@@ -190,7 +180,7 @@ document.addEventListener('invalid', e => {
     // the mail to Dutch Jet stays in Dutch, whatever language the visitor uses
     const route = (from || to) ? (from || 'Overal') + ' → ' + (to || 'Overal') : 'Alle routes';
     btn.disabled = true; btn.textContent = t('send');
-    sendRequest('Nieuwe deal-alert: ' + route, { 'Route': route, 'Taal': LANG.toUpperCase(), 'E-mail': email, _replyto: email })
+    sendRequest('Nieuwe deal-alert: ' + route, { 'Route': route, 'Taal': LANG.toUpperCase(), 'E-mail': email, replyto: email })
       .then(() => {
         btn.textContent = t('signedUp');
         [...form.elements].forEach(el => { el.disabled = true; });
@@ -510,7 +500,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
       </div>`;
     modal.querySelectorAll('.req-ok, .req-close').forEach(b => b.addEventListener('click', () => modal.close()));
   }
-  // FormSubmit can take many seconds to answer, so the confirmation shows straight away and the
+  // the form service can take a few seconds to answer, so the confirmation shows straight away and the
   // message is sent in the background. If sending fails after all, the pop-up (opened again if the
   // visitor already closed it) says so and offers to try again; a later success shows the confirmation.
   function sendInBackground(subject, fields, done){
@@ -610,7 +600,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
         'Passagiers': pax,
         'Naam': v('name'), 'E-mail': email,
         'Telefoon': v('phone') || '-', 'Opmerking': v('message') || '-',
-        _replyto: email
+        replyto: email
       }, {
         title: t('requestSent'), thanks: t('doneThanksRequest', { name: v('name').split(' ')[0] }), legend: t('doneYourRequest'),
         rows: [[t('dRoute'), route], [t('dTrip'), ret ? t('roundTrip') : t('oneWay')],
@@ -707,7 +697,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
         'Naam': f.elements.name.value.trim(), 'E-mail': email,
         'Telefoon': f.elements.phone.value.trim() || '-',
         'Opmerking': f.elements.message.value.trim() || '-',
-        _replyto: email
+        replyto: email
       }, {
         title: t('reservationSent'), thanks: t('doneThanksReservation', { name: f.elements.name.value.trim().split(' ')[0] }), legend: t('doneYourReservation'),
         rows: [[t('dRoute'), route], [t('dDeparture'), l.when], [t('dPlane'), l.plane], [t('dPax'), pax], [t('dPrice'), l.price], [t('dEmail'), email]],
@@ -800,7 +790,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
         'Naam': f.elements.name.value.trim(), 'E-mail': email,
         'Telefoon': f.elements.phone.value.trim() || '-',
         'Opmerking': f.elements.message.value.trim() || '-',
-        _replyto: email
+        replyto: email
       }, {
         title: t('reservationSent'), thanks: t('doneThanksReservation', { name: f.elements.name.value.trim().split(' ')[0] }), legend: t('doneYourReservation'),
         rows: [[t('dRoute'), route], [t('dOut'), a.when], [t('dBack'), b.when], [t('dPax'), pax], [t('dTotal'), euro(price)], [t('dEmail'), email]],
@@ -1358,7 +1348,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
     if (!form.reportValidity()) return;
     const v = n => form.elements[n].value.trim();
     const btn = form.querySelector('.req-submit'), note = form.querySelector('.req-note');
-    // the thank-you shows straight away (FormSubmit can be slow to answer); the filled-in form
+    // the thank-you shows straight away (the form service can be slow to answer); the filled-in form
     // stays hidden underneath, so it comes back with an error note if sending fails after all
     const fieldsShown = [...form.children];
     fieldsShown.forEach(el => { el.hidden = true; });
@@ -1372,7 +1362,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
     sendRequest('Contactformulier: ' + v('topic') + ' (' + v('name') + ')', {
       'Soort': 'Contactformulier', 'Taal': LANG.toUpperCase(), 'Onderwerp': v('topic'),
       'Naam': v('name'), 'E-mail': v('email'), 'Telefoon': v('phone') || '-',
-      'Bericht': v('message'), _replyto: v('email')
+      'Bericht': v('message'), replyto: v('email')
     }).then(() => {
       fieldsShown.forEach(el => el.remove());
     }).catch(() => {
@@ -1531,7 +1521,7 @@ DEALS_READY.then(function(){  // waits for the flights (Google Sheet or back-up 
       'Aantal personen': v('pax'), 'Soort groep': v('groupType'), 'Bagage': v('baggage'),
       'Extra wensen': extras.join(', ') || '-',
       'Naam': v('name'), 'Bedrijf': v('company') || '-', 'E-mail': v('email'), 'Telefoon': v('phone') || '-',
-      'Opmerkingen': v('message') || '-', _replyto: v('email')
+      'Opmerkingen': v('message') || '-', replyto: v('email')
     });
     const btn = form.querySelector('.req-submit'), note = form.querySelector('.req-note');
     const fieldsShown = [...form.children];
