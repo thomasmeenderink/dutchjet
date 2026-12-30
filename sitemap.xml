@@ -101,4 +101,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/contact"/>
   </url>
+  <url>
+    <loc>https://www.dutchjet.nl/privacy</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.dutchjet.nl/en/privacy</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.dutchjet.nl/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dutchjet.nl/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dutchjet.nl/privacy"/>
+  </url>
 </urlset>
